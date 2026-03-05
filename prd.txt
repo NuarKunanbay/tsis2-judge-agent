@@ -1,0 +1,21 @@
+Write a Python function `evaluate_contract_risk(file_path: str) -> dict` for Halyk Bank's AI Procurement Compliance workflow.
+
+Requirements:
+1. The function MUST load a JSON file from `file_path` that contains an array of contract clauses.
+2. It MUST handle `FileNotFoundError` and return a result object instead of crashing.
+3. It MUST validate that each clause has the keys: `id`, `text`, and `category`.
+4. It MUST compute a simple `risk_score`:
+   - Start from 0.
+   - Add +20 if any clause category is `"missing_mandatory_clause"`.
+   - Add +10 for each clause whose `text` contains the word `"penalty"` (case-insensitive).
+5. The function MUST return a dictionary with the following keys:
+   - `risk_score` (int)
+   - `num_clauses` (int)
+   - `missing_fields` (list of strings describing any missing required keys)
+6. If the JSON is malformed, it MUST catch the error and return a dictionary with:
+   - `risk_score` set to `-1`
+   - `num_clauses` set to `0`
+   - `missing_fields` containing `"malformed_json"`
+
+The implementation will be used by an internal AI Procurement Compliance Agent and must be robust to missing files and bad data.
+
